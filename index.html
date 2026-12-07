@@ -26,10 +26,9 @@
           <span>Estado</span>
           <select id="status-filter">
             <option value="todos">Todos</option>
-            <option value="visitado">Visitado</option>
             <option value="interesado">Interesado</option>
-            <option value="contactado">Contactado</option>
-            <option value="cerrado">Venta cerrada</option>
+            <option value="no_interesado">No interesado</option>
+            <option value="venta_cerrada">Venta cerrada</option>
           </select>
         </label>
         <label>
@@ -93,21 +92,12 @@
           </label>
 
           <label>
-            <span>¿Le interesó?</span>
-            <select id="visit-interested" name="interested" required>
-              <option value="">Seleccionar</option>
-              <option value="true">Sí, le interesó</option>
-              <option value="false">No le interesó</option>
-            </select>
-          </label>
-
-          <label>
             <span>Estado</span>
             <select id="visit-status" name="status" required>
-              <option value="visitado">Visitado</option>
+              <option value="">Seleccionar</option>
               <option value="interesado">Interesado</option>
-              <option value="contactado">Contactado</option>
-              <option value="cerrado">Venta cerrada</option>
+              <option value="no_interesado">No interesado</option>
+              <option value="venta_cerrada">Venta cerrada</option>
             </select>
           </label>
 

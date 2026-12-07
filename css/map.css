@@ -47,19 +47,15 @@
 }
 
 .marker-interesado {
-  background: #d97706;
-}
-
-.marker-contactado {
   background: #2563eb;
 }
 
-.marker-cerrado {
-  background: #15803d;
+.marker-no_interesado {
+  background: #64748b;
 }
 
-.marker-visitado {
-  background: #64748b;
+.marker-venta_cerrada {
+  background: #15803d;
 }
 
 .leaflet-popup-content-wrapper {
@@ -116,16 +112,16 @@
 }
 
 .status-interesado {
-  background: #fff7ed;
-  color: #c2410c;
-}
-
-.status-contactado {
   background: #eff6ff;
   color: #1d4ed8;
 }
 
-.status-cerrado {
+.status-no_interesado {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.status-venta_cerrada {
   background: #f0fdf4;
   color: #15803d;
 }

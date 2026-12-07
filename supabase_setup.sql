@@ -20,8 +20,7 @@ create table if not exists public.visitas (
   interested boolean,
   lat double precision not null check (lat between -90 and 90),
   lng double precision not null check (lng between -180 and 180),
-  status text not null default 'visitado'
-    check (status in ('visitado', 'interesado', 'contactado', 'cerrado')),
+  status text not null,
   notes text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -30,6 +29,30 @@ create table if not exists public.visitas (
 alter table public.visitas
   add column if not exists phone text,
   add column if not exists interested boolean;
+
+alter table public.visitas drop constraint if exists visitas_status_check;
+alter table public.visitas alter column status drop default;
+
+update public.visitas
+set
+  status = case status
+    when 'visitado' then 'no_interesado'
+    when 'interesado' then 'interesado'
+    when 'contactado' then 'interesado'
+    when 'cerrado' then 'venta_cerrada'
+    else status
+  end,
+  interested = case status
+    when 'visitado' then false
+    when 'interesado' then true
+    when 'contactado' then true
+    when 'cerrado' then true
+    else interested
+  end;
+
+alter table public.visitas
+  add constraint visitas_status_check
+  check (status in ('interesado', 'no_interesado', 'venta_cerrada'));
 
 create index if not exists visitas_vendedor_idx on public.visitas(vendedor_id);
 create index if not exists visitas_status_idx on public.visitas(status);

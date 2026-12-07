@@ -26,10 +26,9 @@ function addCell(row, value, className = "") {
 
 function formatStatus(status) {
   return {
-    visitado: "Visitado",
     interesado: "Interesado",
-    contactado: "Contactado",
-    cerrado: "Venta cerrada",
+    no_interesado: "No interesado",
+    venta_cerrada: "Venta cerrada",
   }[status] || status || "—";
 }
 
@@ -104,7 +103,7 @@ function renderVisits() {
     row.appendChild(interestCell);
 
     const statusCell = document.createElement("td");
-    statusCell.appendChild(createBadge(formatStatus(visit.status), `status-${visit.status || "visitado"}`));
+    statusCell.appendChild(createBadge(formatStatus(visit.status), `status-${visit.status || "no_interesado"}`));
     row.appendChild(statusCell);
 
     addCell(row, formatDate(visit.created_at));

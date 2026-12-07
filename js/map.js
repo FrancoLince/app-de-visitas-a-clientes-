@@ -100,7 +100,7 @@ export function renderVisits(visits, onEditVisit) {
 
     const icon = L.divIcon({
       className: "visit-marker",
-      html: `<span class="marker-pin marker-${visit.status || "visitado"}"><span></span></span>`,
+      html: `<span class="marker-pin marker-${visit.status || "no_interesado"}"><span></span></span>`,
       iconSize: [38, 46],
       iconAnchor: [19, 46],
       popupAnchor: [0, -42],
@@ -112,7 +112,7 @@ export function renderVisits(visits, onEditVisit) {
     const popup = document.createElement("div");
     popup.className = "visit-popup";
     popup.innerHTML = `
-      <span class="status-badge status-${escapeHtml(visit.status || "visitado")}">${statusLabel(visit.status)}</span>
+      <span class="status-badge status-${escapeHtml(visit.status || "no_interesado")}">${statusLabel(visit.status)}</span>
       <strong>${escapeHtml(visit.name)}</strong>
       ${address}
       <small>${escapeHtml(sellerName)}</small>
@@ -129,11 +129,10 @@ export function renderVisits(visits, onEditVisit) {
 
 export function statusLabel(status) {
   return {
-    visitado: "Visitado",
     interesado: "Interesado",
-    contactado: "Contactado",
-    cerrado: "Venta cerrada",
-  }[status] || "Visitado";
+    no_interesado: "No interesado",
+    venta_cerrada: "Venta cerrada",
+  }[status] || "Sin estado";
 }
 
 function escapeHtml(value) {

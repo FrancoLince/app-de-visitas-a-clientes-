@@ -40,9 +40,7 @@ export function openVisitModal(coords, visit = null) {
   addressInput.dataset.manualEntry = "false";
   addressInput.placeholder = "Ej. Av. Libertador 123";
   document.getElementById("visit-phone").value = visit?.phone || "";
-  document.getElementById("visit-interested").value =
-    visit?.interested == null ? "" : String(visit.interested);
-  document.getElementById("visit-status").value = visit?.status || "visitado";
+  document.getElementById("visit-status").value = visit?.status || "";
   document.getElementById("visit-notes").value = visit?.notes || "";
   document.getElementById("modal-kicker").textContent = visit ? "Detalle de visita" : "Nueva visita";
   document.getElementById("modal-title").textContent = visit ? "Editar comercio" : "Registrar comercio";
@@ -221,7 +219,7 @@ async function initializeApp() {
       name: document.getElementById("visit-name").value.trim(),
       address: document.getElementById("visit-address").value.trim(),
       phone: document.getElementById("visit-phone").value.trim(),
-      interested: document.getElementById("visit-interested").value === "true",
+      interested: document.getElementById("visit-status").value !== "no_interesado",
       status: document.getElementById("visit-status").value,
       notes: document.getElementById("visit-notes").value.trim(),
     };
