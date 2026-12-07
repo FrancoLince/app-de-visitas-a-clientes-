@@ -1,5 +1,5 @@
-export const SUPABASE_URL = "https://TU-PROYECTO.supabase.co";
-export const SUPABASE_ANON_KEY = "TU_CLAVE_ANON_PUBLIC";
+export const SUPABASE_URL = "https://kdosuyahfcdxtrsygydh.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_ODVkKt0wYxHkKUd7vfrHkw_-Buom2uc";
 
 export const COORDS_DEFAULT = {
   lat: -31.5375,

@@ -42,6 +42,9 @@ export async function getSession() {
 
 export async function requireAuth() {
   if (!isSupabaseConfigured()) {
+    if (!window.location.pathname.endsWith("/login.html")) {
+      window.location.replace("./login.html");
+    }
     return null;
   }
 
