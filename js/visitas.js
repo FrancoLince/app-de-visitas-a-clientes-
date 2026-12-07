@@ -1,4 +1,4 @@
-import { requireAuth, signOut } from "./auth.js";
+import { requireAuth, getCurrentProfile, signOut } from "./auth.js";
 import { fetchVisits, deleteVisit } from "./db.js";
 
 const tableBody = document.getElementById("visits-table-body");
@@ -6,6 +6,7 @@ const searchInput = document.getElementById("visit-search");
 const countElement = document.getElementById("visit-count");
 let visits = [];
 let currentUserId = null;
+let currentUserRole = null;
 
 function showToast(message, type = "info") {
   const container = document.getElementById("toast-container");
@@ -118,6 +119,11 @@ function renderVisits() {
     editButton.dataset.action = "edit";
     editButton.dataset.id = visit.id;
     editButton.textContent = "Editar";
+    editButton.disabled =
+      visit.vendedor_id !== currentUserId && currentUserRole !== "admin";
+    editButton.title = editButton.disabled
+      ? "Solo quien registró la visita o un administrador puede editarla"
+      : "Editar visita";
     actions.appendChild(editButton);
 
     const deleteButton = document.createElement("button");
@@ -126,9 +132,10 @@ function renderVisits() {
     deleteButton.dataset.action = "delete";
     deleteButton.dataset.id = visit.id;
     deleteButton.textContent = "Borrar";
-    deleteButton.disabled = visit.vendedor_id !== currentUserId;
+    deleteButton.disabled =
+      visit.vendedor_id !== currentUserId && currentUserRole !== "admin";
     deleteButton.title = deleteButton.disabled
-      ? "Solo quien registró la visita puede borrarla"
+      ? "Solo quien registró la visita o un administrador puede borrarla"
       : "Borrar visita";
     actions.appendChild(deleteButton);
 
@@ -148,6 +155,8 @@ async function initialize() {
     const session = await requireAuth();
     if (!session) return;
     currentUserId = session.user.id;
+    const profile = await getCurrentProfile();
+    currentUserRole = profile?.rol || null;
 
     await loadVisits();
   } catch (error) {

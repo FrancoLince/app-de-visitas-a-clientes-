@@ -33,3 +33,17 @@ El proyecto puede publicarse en GitHub Pages, Netlify o Vercel. En Supabase Auth
 - Agregar la URL publica como **Site URL**.
 - Agregarla tambien a **Redirect URLs**.
 - Activar o desactivar la confirmacion por email segun la politica del equipo.
+
+## Aprobacion de vendedores
+
+Las cuentas nuevas se crean pendientes (`activo = false`) y no pueden consultar visitas hasta que un administrador las habilite.
+
+Despues de ejecutar el SQL, designa el administrador inicial reemplazando el email:
+
+```sql
+update public.vendedores
+set rol = 'admin', activo = true
+where lower(email) = lower('TU_EMAIL');
+```
+
+Para aprobar a un vendedor, desde **Supabase → Table Editor → vendedores**, cambia `activo` a `true`. Los perfiles existentes conservan su estado; revisalos antes de habilitar el acceso compartido.

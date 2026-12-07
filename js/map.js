@@ -90,7 +90,7 @@ export function getMapCenter() {
   return { lat: center.lat, lng: center.lng };
 }
 
-export function renderVisits(visits, onEditVisit) {
+export function renderVisits(visits, onEditVisit, canEditVisit = () => true) {
   markerLayer.clearLayers();
 
   visits.forEach((visit) => {
@@ -117,11 +117,13 @@ export function renderVisits(visits, onEditVisit) {
       ${address}
       <small>${escapeHtml(sellerName)}</small>
     `;
-    const editButton = document.createElement("button");
-    editButton.type = "button";
-    editButton.textContent = "Ver / editar";
-    editButton.addEventListener("click", () => onEditVisit(visit));
-    popup.appendChild(editButton);
+    if (canEditVisit(visit)) {
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.textContent = "Ver / editar";
+      editButton.addEventListener("click", () => onEditVisit(visit));
+      popup.appendChild(editButton);
+    }
     marker.bindPopup(popup);
     marker.addTo(markerLayer);
   });

@@ -53,6 +53,15 @@ export async function requireAuth() {
     window.location.replace("./login.html");
     return null;
   }
+
+  const profile = await getCurrentProfile();
+  if (!profile?.activo) {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+    window.location.replace("./login.html?access=pending");
+    return null;
+  }
+
   return session;
 }
 
@@ -68,31 +77,38 @@ export async function getCurrentProfile() {
     .maybeSingle();
 
   if (error) throw error;
-  if (data) return data;
-
-  return {
-    id: session.user.id,
-    nombre: session.user.user_metadata?.full_name || session.user.email?.split("@")[0] || "Vendedor",
-    email: session.user.email,
-    rol: "vendedor",
-    activo: true,
-  };
+  return data;
 }
 
 async function initializeLogin() {
   const form = document.getElementById("login-form");
   if (!form) return;
   let signupMode = false;
+  const errorElement = document.getElementById("login-error");
+
+  if (new URLSearchParams(window.location.search).get("access") === "pending") {
+    errorElement.className = "login-error pending";
+    errorElement.textContent =
+      "Tu cuenta está pendiente de aprobación. Contactá al administrador del equipo.";
+  }
 
   if (isSupabaseConfigured()) {
     const session = await getSession();
     if (session) {
-      window.location.replace("./index.html");
-      return;
+      const profile = await getCurrentProfile();
+      if (profile?.activo) {
+        window.location.replace("./index.html");
+        return;
+      }
+
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      errorElement.className = "login-error pending";
+      errorElement.textContent =
+        "Tu cuenta está pendiente de aprobación. Contactá al administrador del equipo.";
     }
   } else {
-    document.getElementById("login-error").textContent =
-      "Configurá Supabase en js/config.js antes de iniciar sesión.";
+    errorElement.textContent = "Configurá Supabase en js/config.js antes de iniciar sesión.";
   }
 
   form.addEventListener("submit", async (event) => {
@@ -122,10 +138,10 @@ async function initializeLogin() {
         if (data.session) {
           window.location.replace("./index.html");
         } else {
+          setAuthMode(false);
           errorElement.className = "login-error success";
           errorElement.textContent =
-            "Cuenta creada. Revisá tu email para confirmar la dirección antes de iniciar sesión.";
-          setAuthMode(false);
+            "Cuenta creada. Confirmá tu email; luego el administrador deberá aprobar el acceso.";
         }
       } else {
         await signIn(email, password);
@@ -157,7 +173,7 @@ async function initializeLogin() {
       ? "Ya tengo una cuenta"
       : "Crear una cuenta nueva";
     document.getElementById("login-help").textContent = createAccount
-      ? "Creá tu cuenta para aparecer como vendedor y registrar visitas."
+      ? "Creá tu cuenta. El acceso al mapa se habilitará cuando el administrador la apruebe."
       : "Ingresá con tu cuenta para ver y registrar las visitas del equipo.";
     document.getElementById("login-error").className = "login-error";
     document.getElementById("login-error").textContent = "";

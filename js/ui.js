@@ -7,6 +7,7 @@ const modal = document.getElementById("visit-modal");
 const form = document.getElementById("visit-form");
 let allVisits = [];
 let subscription = null;
+let currentProfile = null;
 let addressLookupId = 0;
 let lastAddressLookupAt = 0;
 
@@ -46,7 +47,7 @@ export function openVisitModal(coords, visit = null) {
   document.getElementById("modal-title").textContent = visit ? "Editar comercio" : "Registrar comercio";
 
   const deleteButton = document.getElementById("delete-visit-button");
-  deleteButton.hidden = !visit;
+  deleteButton.hidden = !visit || !canManageVisit(visit);
 
   const meta = document.getElementById("visit-meta");
   if (visit) {
@@ -140,8 +141,17 @@ function getFilteredVisits() {
 }
 
 function applyFilters() {
-  renderVisits(getFilteredVisits(), (visit) =>
-    openVisitModal({ lat: visit.lat, lng: visit.lng }, visit),
+  renderVisits(
+    getFilteredVisits(),
+    (visit) => openVisitModal({ lat: visit.lat, lng: visit.lng }, visit),
+    canManageVisit,
+  );
+}
+
+function canManageVisit(visit) {
+  return Boolean(
+    currentProfile &&
+      (visit.vendedor_id === currentProfile.id || currentProfile.rol === "admin"),
   );
 }
 
@@ -156,11 +166,12 @@ async function initializeApp() {
     showToast("Configurá las credenciales de Supabase en js/config.js", "error");
   }
 
-  const session = await requireAuth();
-  if (!session) return;
-
   try {
-    await getCurrentProfile();
+    const session = await requireAuth();
+    if (!session) return;
+    currentProfile = await getCurrentProfile();
+    if (!currentProfile?.activo) return;
+
     initMap({
       onMapClick: (coords) => openVisitModal(coords),
       onEditVisit: (visit) => openVisitModal({ lat: visit.lat, lng: visit.lng }, visit),
@@ -181,8 +192,10 @@ async function initializeApp() {
     const editId = new URLSearchParams(window.location.search).get("edit");
     if (editId) {
       const visit = allVisits.find((item) => item.id === editId);
-      if (visit) {
+      if (visit && canManageVisit(visit)) {
         openVisitModal({ lat: visit.lat, lng: visit.lng }, visit);
+      } else if (visit) {
+        showToast("Solo quien registró la visita o un administrador puede editarla.", "error");
       } else {
         showToast("No se encontró esa visita", "warning");
       }

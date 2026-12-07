@@ -466,6 +466,10 @@ textarea:focus {
   color: #166534;
 }
 
+.login-error.pending {
+  color: #9a6700;
+}
+
 .auth-mode-button {
   width: 100%;
   min-height: 42px;
