@@ -1,5 +1,5 @@
 export const SUPABASE_URL = "https://TU-PROYECTO.supabase.co";
-export const SUPABASE_ANON_KEY = "TU_SUPABASE_ANON_KEY";
+export const SUPABASE_ANON_KEY = "TU_CLAVE_ANON_PUBLIC";
 
 export const COORDS_DEFAULT = {
   lat: -31.5375,
@@ -9,4 +9,4 @@ export const COORDS_DEFAULT = {
 
 export const isSupabaseConfigured = () =>
   !SUPABASE_URL.includes("TU-PROYECTO") &&
-  !SUPABASE_ANON_KEY.includes("TU_SUPABASE");
+  !SUPABASE_ANON_KEY.includes("TU_CLAVE");

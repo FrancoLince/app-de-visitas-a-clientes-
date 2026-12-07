@@ -20,9 +20,13 @@
       <section>
         <p class="eyebrow">Acceso al equipo</p>
         <h1>Bienvenido</h1>
-        <p class="login-help">Ingresá con tu cuenta para ver y registrar las visitas del equipo.</p>
+        <p id="login-help" class="login-help">Ingresá con tu cuenta para ver y registrar las visitas del equipo.</p>
 
         <form id="login-form" novalidate>
+          <label id="name-field" hidden>
+            <span>Nombre completo</span>
+            <input id="full-name" name="full-name" type="text" autocomplete="name" maxlength="120" placeholder="Tu nombre" />
+          </label>
           <label>
             <span>Email</span>
             <input id="email" name="email" type="email" autocomplete="email" required placeholder="nombre@empresa.com" />
@@ -32,6 +36,7 @@
             <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••" />
           </label>
           <button id="login-button" class="button primary login-button" type="submit">Iniciar sesión</button>
+          <button id="auth-mode-button" class="auth-mode-button" type="button">Crear una cuenta nueva</button>
           <p id="login-error" class="login-error" role="alert"></p>
         </form>
       </section>
