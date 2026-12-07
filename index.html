@@ -18,6 +18,7 @@
           <strong>Seguimiento</strong>
           <small>Territorial</small>
         </div>
+        <a class="brand-nav" href="./visitas.html">Visitas</a>
       </div>
 
       <div class="filters" aria-label="Filtros del mapa">
@@ -83,6 +84,20 @@
           <label>
             <span>Dirección</span>
             <input id="visit-address" name="address" type="text" maxlength="180" placeholder="Ej. Av. Libertador 123" />
+          </label>
+
+          <label>
+            <span>Teléfono de contacto</span>
+            <input id="visit-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Ej. +54 264 123 4567" />
+          </label>
+
+          <label>
+            <span>¿Le interesó?</span>
+            <select id="visit-interested" name="interested" required>
+              <option value="">Seleccionar</option>
+              <option value="true">Sí, le interesó</option>
+              <option value="false">No le interesó</option>
+            </select>
           </label>
 
           <label>

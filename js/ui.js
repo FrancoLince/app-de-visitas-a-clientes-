@@ -28,6 +28,9 @@ export function openVisitModal(coords, visit = null) {
   document.getElementById("visit-lng").value = visit ? visit.lng : coords.lng.toFixed(6);
   document.getElementById("visit-name").value = visit?.name || "";
   document.getElementById("visit-address").value = visit?.address || "";
+  document.getElementById("visit-phone").value = visit?.phone || "";
+  document.getElementById("visit-interested").value =
+    visit?.interested == null ? "" : String(visit.interested);
   document.getElementById("visit-status").value = visit?.status || "visitado";
   document.getElementById("visit-notes").value = visit?.notes || "";
   document.getElementById("modal-kicker").textContent = visit ? "Detalle de visita" : "Nueva visita";
@@ -102,6 +105,16 @@ async function initializeApp() {
 
     await reloadVisits();
     subscription = subscribeToVisits(reloadVisits);
+
+    const editId = new URLSearchParams(window.location.search).get("edit");
+    if (editId) {
+      const visit = allVisits.find((item) => item.id === editId);
+      if (visit) {
+        openVisitModal({ lat: visit.lat, lng: visit.lng }, visit);
+      } else {
+        showToast("No se encontró esa visita", "warning");
+      }
+    }
   } catch (error) {
     showToast(error.message || "No fue posible cargar el mapa", "error");
   }
@@ -133,6 +146,8 @@ async function initializeApp() {
       lng: Number(document.getElementById("visit-lng").value),
       name: document.getElementById("visit-name").value.trim(),
       address: document.getElementById("visit-address").value.trim(),
+      phone: document.getElementById("visit-phone").value.trim(),
+      interested: document.getElementById("visit-interested").value === "true",
       status: document.getElementById("visit-status").value,
       notes: document.getElementById("visit-notes").value.trim(),
     };

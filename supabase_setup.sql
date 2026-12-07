@@ -16,6 +16,8 @@ create table if not exists public.visitas (
   vendedor_id uuid not null references public.vendedores(id) on delete restrict,
   name text not null,
   address text,
+  phone text,
+  interested boolean,
   lat double precision not null check (lat between -90 and 90),
   lng double precision not null check (lng between -180 and 180),
   status text not null default 'visitado'
@@ -24,6 +26,10 @@ create table if not exists public.visitas (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.visitas
+  add column if not exists phone text,
+  add column if not exists interested boolean;
 
 create index if not exists visitas_vendedor_idx on public.visitas(vendedor_id);
 create index if not exists visitas_status_idx on public.visitas(status);
