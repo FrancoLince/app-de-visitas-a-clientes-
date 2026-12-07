@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>Seguimiento territorial</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/map.css" />
+  </head>
+  <body class="app-body">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>Seguimiento</strong>
+          <small>Territorial</small>
+        </div>
+      </div>
+
+      <div class="filters" aria-label="Filtros del mapa">
+        <label>
+          <span>Estado</span>
+          <select id="status-filter">
+            <option value="todos">Todos</option>
+            <option value="visitado">Visitado</option>
+            <option value="interesado">Interesado</option>
+            <option value="contactado">Contactado</option>
+            <option value="cerrado">Venta cerrada</option>
+          </select>
+        </label>
+        <label>
+          <span>Vendedor</span>
+          <select id="seller-filter">
+            <option value="todos">Todos</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="logout-button" class="icon-button" type="button" title="Cerrar sesion" aria-label="Cerrar sesion">
+        <span aria-hidden="true">↗</span>
+      </button>
+    </header>
+
+    <main id="map" aria-label="Mapa de seguimiento territorial"></main>
+
+    <button id="mark-button" class="mark-button" type="button">
+      <span class="mark-button-icon" aria-hidden="true">+</span>
+      <span>Marcar acá</span>
+    </button>
+
+    <div id="visit-modal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <header class="modal-header">
+          <div>
+            <small id="modal-kicker">Nueva visita</small>
+            <h2 id="modal-title">Registrar comercio</h2>
+          </div>
+          <button class="modal-close" type="button" data-close-modal aria-label="Cerrar">×</button>
+        </header>
+
+        <form id="visit-form" novalidate>
+          <input id="visit-id" type="hidden" />
+          <div class="coordinate-grid">
+            <label>
+              <span>Latitud</span>
+              <input id="visit-lat" name="lat" type="number" step="any" required />
+            </label>
+            <label>
+              <span>Longitud</span>
+              <input id="visit-lng" name="lng" type="number" step="any" required />
+            </label>
+          </div>
+
+          <label>
+            <span>Nombre del comercio</span>
+            <input id="visit-name" name="name" type="text" maxlength="120" required placeholder="Ej. Farmacia Central" />
+          </label>
+
+          <label>
+            <span>Dirección</span>
+            <input id="visit-address" name="address" type="text" maxlength="180" placeholder="Ej. Av. Libertador 123" />
+          </label>
+
+          <label>
+            <span>Estado</span>
+            <select id="visit-status" name="status" required>
+              <option value="visitado">Visitado</option>
+              <option value="interesado">Interesado</option>
+              <option value="contactado">Contactado</option>
+              <option value="cerrado">Venta cerrada</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Notas</span>
+            <textarea id="visit-notes" name="notes" rows="3" maxlength="1000" placeholder="Contacto, productos de interes, fecha de regreso..."></textarea>
+          </label>
+
+          <div id="visit-meta" class="visit-meta" hidden></div>
+
+          <div class="modal-actions">
+            <button id="delete-visit-button" class="button danger" type="button" hidden>Eliminar</button>
+            <button class="button primary" type="submit">Guardar visita</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="./js/ui.js"></script>
+  </body>
+</html>

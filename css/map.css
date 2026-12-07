@@ -1,0 +1,131 @@
+#map {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #dce9e5;
+}
+
+.leaflet-control-zoom {
+  margin-bottom: 86px !important;
+  border: 0 !important;
+  box-shadow: 0 8px 20px rgba(15, 45, 39, 0.16) !important;
+}
+
+.leaflet-control-zoom a {
+  width: 42px !important;
+  height: 42px !important;
+  line-height: 42px !important;
+  border: 0 !important;
+  color: #1d3a34 !important;
+}
+
+.visit-marker {
+  border: 0;
+  background: transparent;
+}
+
+.marker-pin {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  background: #64748b;
+  box-shadow: 0 5px 14px rgba(15, 45, 39, 0.32);
+}
+
+.marker-pin span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.marker-interesado {
+  background: #d97706;
+}
+
+.marker-contactado {
+  background: #2563eb;
+}
+
+.marker-cerrado {
+  background: #15803d;
+}
+
+.marker-visitado {
+  background: #64748b;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(15, 45, 39, 0.22);
+}
+
+.leaflet-popup-content {
+  min-width: 170px;
+  margin: 13px 14px 12px;
+}
+
+.visit-popup {
+  display: grid;
+  gap: 5px;
+}
+
+.visit-popup strong {
+  font-size: 15px;
+  color: #17211f;
+}
+
+.visit-popup p {
+  margin: 0;
+  color: #687874;
+  font-size: 12px;
+}
+
+.visit-popup small {
+  color: #687874;
+  font-size: 11px;
+}
+
+.visit-popup button {
+  height: 38px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 9px;
+  background: #0f766e;
+  color: #fff;
+  font-weight: 800;
+}
+
+.status-badge {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: #edf2f0;
+  color: #52625e;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status-interesado {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.status-contactado {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.status-cerrado {
+  background: #f0fdf4;
+  color: #15803d;
+}

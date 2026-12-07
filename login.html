@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>Iniciar sesión | Seguimiento territorial</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body class="login-body">
+    <main class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>Seguimiento territorial</strong>
+          <span>Equipo comercial</span>
+        </div>
+      </div>
+
+      <section>
+        <p class="eyebrow">Acceso al equipo</p>
+        <h1>Bienvenido</h1>
+        <p class="login-help">Ingresá con tu cuenta para ver y registrar las visitas del equipo.</p>
+
+        <form id="login-form" novalidate>
+          <label>
+            <span>Email</span>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="nombre@empresa.com" />
+          </label>
+          <label>
+            <span>Contraseña</span>
+            <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••" />
+          </label>
+          <button id="login-button" class="button primary login-button" type="submit">Iniciar sesión</button>
+          <p id="login-error" class="login-error" role="alert"></p>
+        </form>
+      </section>
+    </main>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+    <script type="module" src="./js/auth.js"></script>
+  </body>
+</html>
