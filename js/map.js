@@ -12,12 +12,14 @@ export function initMap({ onMapClick, onEditVisit }) {
     attributionControl: true,
   }).setView([COORDS_DEFAULT.lat, COORDS_DEFAULT.lng], COORDS_DEFAULT.zoom);
 
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    maxZoom: 20,
-    subdomains: "abcd",
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  }).addTo(map);
+  L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    {
+      maxZoom: 23,
+      attribution:
+        'Tiles &copy; <a href="https://www.esri.com/">Esri</a>; Sources: Esri, HERE, Garmin, USGS, Intermap, NRCan, METI, NGCC, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and the GIS User Community',
+    },
+  ).addTo(map);
 
   L.control.zoom({ position: "bottomright" }).addTo(map);
   markerLayer = L.layerGroup().addTo(map);
