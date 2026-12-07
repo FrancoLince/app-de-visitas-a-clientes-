@@ -7,6 +7,13 @@ const modal = document.getElementById("visit-modal");
 const form = document.getElementById("visit-form");
 let allVisits = [];
 let subscription = null;
+let addressLookupId = 0;
+let lastAddressLookupAt = 0;
+
+const addressInput = document.getElementById("visit-address");
+addressInput.addEventListener("input", () => {
+  addressInput.dataset.manualEntry = "true";
+});
 
 export function showToast(message, type = "info") {
   const container = document.getElementById("toast-container");
@@ -19,6 +26,8 @@ export function showToast(message, type = "info") {
 }
 
 export function openVisitModal(coords, visit = null) {
+  addressLookupId += 1;
+  const lookupId = addressLookupId;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
@@ -27,7 +36,9 @@ export function openVisitModal(coords, visit = null) {
   document.getElementById("visit-lat").value = visit ? visit.lat : coords.lat.toFixed(6);
   document.getElementById("visit-lng").value = visit ? visit.lng : coords.lng.toFixed(6);
   document.getElementById("visit-name").value = visit?.name || "";
-  document.getElementById("visit-address").value = visit?.address || "";
+  addressInput.value = visit?.address || "";
+  addressInput.dataset.manualEntry = "false";
+  addressInput.placeholder = "Ej. Av. Libertador 123";
   document.getElementById("visit-phone").value = visit?.phone || "";
   document.getElementById("visit-interested").value =
     visit?.interested == null ? "" : String(visit.interested);
@@ -47,14 +58,77 @@ export function openVisitModal(coords, visit = null) {
     meta.hidden = true;
   }
 
+  if (!visit) {
+    void fillAddressFromCoordinates(coords, lookupId);
+  }
+
   window.setTimeout(() => document.getElementById("visit-name").focus(), 100);
 }
 
 export function closeVisitModal() {
+  addressLookupId += 1;
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
   form.reset();
+}
+
+async function fillAddressFromCoordinates(coords, lookupId) {
+  try {
+    const wait = Math.max(0, 1000 - (Date.now() - lastAddressLookupAt));
+    if (wait > 0) {
+      await new Promise((resolve) => window.setTimeout(resolve, wait));
+    }
+
+    lastAddressLookupAt = Date.now();
+    addressInput.placeholder = "Buscando dirección...";
+    const url = new URL("https://nominatim.openstreetmap.org/reverse");
+    url.search = new URLSearchParams({
+      format: "jsonv2",
+      addressdetails: "1",
+      zoom: "18",
+      lat: String(coords.lat),
+      lon: String(coords.lng),
+    }).toString();
+
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`El servicio de direcciones respondió ${response.status}`);
+    }
+    const result = await response.json();
+    const address = formatReverseGeocodedAddress(result);
+
+    if (
+      lookupId === addressLookupId &&
+      modal.classList.contains("open") &&
+      addressInput.dataset.manualEntry !== "true" &&
+      !addressInput.value.trim()
+    ) {
+      if (address) {
+        addressInput.value = address;
+      } else {
+        showToast("No encontramos una dirección cercana; podés ingresarla manualmente.", "warning");
+      }
+    }
+  } catch (error) {
+    if (lookupId === addressLookupId && addressInput.dataset.manualEntry !== "true") {
+      showToast("No se pudo completar la dirección automáticamente. Podés ingresarla manualmente.", "warning");
+    }
+  } finally {
+    if (lookupId === addressLookupId) {
+      addressInput.placeholder = "Ej. Av. Libertador 123";
+    }
+  }
+}
+
+function formatReverseGeocodedAddress(result) {
+  const parts = result.address || {};
+  const street = parts.road || parts.pedestrian || parts.residential || parts.footway;
+  const streetLine = [street, parts.house_number].filter(Boolean).join(" ");
+  const locality = parts.city || parts.town || parts.village || parts.hamlet;
+  const area = parts.neighbourhood || parts.suburb;
+  const formatted = [...new Set([streetLine, area, locality].filter(Boolean))].join(", ");
+  return formatted || result.display_name || "";
 }
 
 function getFilteredVisits() {
